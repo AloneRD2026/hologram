@@ -67,6 +67,9 @@ $('start').onclick=async()=>{
 $('replay').onclick=()=>{h.currentTime=0;h.play()};
 $('save').href=URL.createObjectURL(new Blob([vcard],{type:'text/vcard'}));
 $('save').download='Richard.vcf';
+let hide;
+$('save').addEventListener('click',()=>{const t=$('tip');t.textContent='Tap Download, then Open the file to add me to your contacts.';
+  t.style.display='block';t.style.padding='0 20px';clearTimeout(hide);hide=setTimeout(()=>t.style.display='none',12000)});
 function state(){const p=[...pts.values()];if(!p.length)return null;
   const a=p[0],b=p[1]||a;return{cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,d:p[1]?Math.hypot(a.x-b.x,a.y-b.y):0}}
 addEventListener('pointerdown',e=>{if(e.target.closest('button,a,#home'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});last=state()});
