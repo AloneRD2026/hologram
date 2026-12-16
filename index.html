@@ -67,6 +67,8 @@ $('start').onclick=async()=>{
 $('replay').onclick=()=>{h.currentTime=0;h.play()};
 $('save').href=URL.createObjectURL(new Blob([vcard],{type:'text/vcard'}));
 $('save').download='Richard.vcf';
+// new file name on every tap, so the phone does not ask to download it again
+$('save').addEventListener('click',()=>{$('save').download='Richard-'+Date.now().toString().slice(-6)+'.vcf'});
 let hide;
 $('save').addEventListener('click',()=>{const t=$('tip');t.textContent='Tap Download, then Open the file to add me to your contacts.';
   t.style.display='block';t.style.padding='0 20px';clearTimeout(hide);hide=setTimeout(()=>t.style.display='none',12000)});
