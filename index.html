@@ -51,7 +51,7 @@ button,a.btn{font-size:18px;padding:14px 26px;border-radius:30px;border:1px soli
 <div id="bar"><button id="replay">Replay</button><a class="btn" id="save">Save contact</a></div>
 <script>
 // Edit your contact details here
-const vcard=['BEGIN:VCARD','VERSION:3.0','N:;Richard;;;','FN:Richard','TITLE:Commercial Controlling Analyst','END:VCARD'].join('\r\n');
+const vcard=['BEGIN:VCARD','VERSION:3.0','N:;Richard;;;','FN:Richard','TITLE:Commercial Controlling Analyst','URL:https://alonerd2026.github.io/hologram/','NOTE:Tap the website link to meet my hologram','END:VCARD'].join('\r\n');
 const $=id=>document.getElementById(id), h=$('holo');
 let x,y,s=1,last=null;const pts=new Map();
 function draw(){h.style.transform=`translate(${x}px,${y}px) scale(${s})`}
