@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Merry Christmas from Richard</title>
+<meta property="og:title" content="Merry Christmas from Richard">
+<meta property="og:description" content="Tap to open my hologram greeting.">
+<meta property="og:image" content="https://alonerd2026.github.io/hologram/christmas/card.png">
+<style>
+@font-face{font-family:Orb;font-weight:800;src:url(o8.woff2) format('woff2')}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#05010a;color:#fff;font-family:system-ui,sans-serif}
+#bg{position:fixed;inset:0;background:radial-gradient(90% 60% at 50% 62%,#3a0b2a,#0b0a26 55%,#03010a 90%)}
+#cam{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;mix-blend-mode:screen}
+#stage{position:fixed;left:50%;bottom:11vh;height:66vh;aspect-ratio:9/16;transform:translateX(-50%);mix-blend-mode:screen;z-index:1;touch-action:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+#stage video,#stage img{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen}
+#stage video{display:none}
+#stage video,#stage img{filter:contrast(1.14) saturate(1.15) brightness(.96)}
+#scan{position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,#0000002e 3px 4px);animation:scan 1s linear infinite;pointer-events:none}
+@keyframes scan{to{background-position:0 8px}}
+#stage.on{animation:flick 4s infinite}
+@keyframes flick{0%,92%,96%,100%{opacity:1;filter:none}93%{opacity:.75;filter:hue-rotate(40deg) brightness(1.4)}95%{opacity:.9;filter:brightness(1.2)}}
+#beam{position:fixed;left:50%;bottom:8vh;width:min(96vw,520px);height:62vh;transform:translateX(-50%);z-index:0;pointer-events:none;
+ background:conic-gradient(from -24deg at 50% 100%,transparent,#59dcff33 6deg,#59dcff08 14deg,#ffd36b22 24deg,#59dcff08 34deg,#59dcff33 42deg,transparent 48deg);filter:blur(6px);animation:pulse 2.4s ease-in-out infinite}
+#ring{position:fixed;left:50%;bottom:8vh;width:min(74vw,400px);height:46px;transform:translate(-50%,50%);border-radius:50%;border:3px solid #7fe9ff;box-shadow:0 0 30px #59dcff,inset 0 0 30px #59dcff;z-index:2;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+h1{position:fixed;top:calc(2.5vh + env(safe-area-inset-top));left:0;right:0;margin:0;text-align:center;font:800 min(11.5vw,7vh)/1.15 Orb,sans-serif;z-index:5;pointer-events:none}
+h1 div{white-space:nowrap}
+h1 span{display:inline-block;background:linear-gradient(#fff 20%,#ffe28a 50%,#ff9d2e 85%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ animation:drop .9s cubic-bezier(.2,1.6,.4,1) both,glow 2.2s ease-in-out infinite}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) scale(2.2) rotate(25deg)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 5px #ffb52e) drop-shadow(0 0 14px #ff5a2e);transform:none}50%{filter:drop-shadow(0 0 12px #fff2b0) drop-shadow(0 0 30px #ff2e7a) brightness(1.35);transform:translateY(-5px)}}
+#wish{position:fixed;left:16px;right:16px;bottom:calc(11vh + 6px);text-align:center;font:800 12.5px/1.7 Orb,sans-serif;letter-spacing:.5px;text-wrap:balance;text-shadow:0 0 8px #000,0 0 16px #59dcff;z-index:5;opacity:0;transition:opacity 1s;pointer-events:none}
+#wish.show{opacity:1}
+#bar{position:fixed;left:0;right:0;bottom:calc(1.5vh + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;z-index:6;padding:0 10px}
+button,a.btn{font:800 13px Orb,sans-serif;letter-spacing:1px;text-transform:uppercase;text-decoration:none;color:#fff;padding:13px 15px;white-space:nowrap;border-radius:30px;border:1px solid #7fe9ff;background:#04101ccc;cursor:pointer}
+#open{background:linear-gradient(100deg,#ffd35c,#ff4d6d,#ffd35c);background-size:200% 100%;border:0;color:#2a0308;animation:shine 2s linear infinite;box-shadow:0 0 28px #ff8a3daa}
+@keyframes shine{to{background-position:-200% 0}}
+.hide{display:none!important}
+#share{position:fixed;inset:0;z-index:10;background:#02010aee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+#share img{max-width:100%;max-height:80vh;border-radius:16px;box-shadow:0 0 40px #ffb52e88}
+#side{display:none}
+@media (min-width:900px){#side{display:block;position:fixed;right:4vw;top:50%;transform:translateY(-50%);width:200px;text-align:center;z-index:5;font:800 12px/1.6 Orb,sans-serif}#side img{width:200px;border-radius:14px;box-shadow:0 0 30px #ffb52e88;margin-bottom:10px}}
+</style></head><body>
+<div id="bg"></div>
+<video id="cam" playsinline autoplay muted></video>
+<div id="beam"></div>
+<div id="stage">
+  <img id="still" src="poster.jpg" alt="Richard in a Santa suit, shown as a hologram">
+  <video id="vid" src="greeting.mp4" playsinline preload="auto"></video>
+  <div id="scan"></div>
+</div>
+<div id="ring"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<h1 id="title" aria-label="Merry Christmas"></h1>
+<div id="wish">Wishing you joy, love and a bright New Year!<br>From Richard</div>
+<div id="side"><img src="qr.png" alt="QR code for this greeting">Scan to open on your phone</div>
+<div id="bar">
+  <button id="open">&#127873; Open my greeting</button>
+  <button id="ar" class="hide">My room</button>
+  <button id="qrbtn">QR code</button>
+</div>
+<div id="share" class="hide">
+  <img src="card.png" alt="Greeting card with QR code">
+  <div><a class="btn" href="card.png" download="Richard-Christmas-Card.png">Save card</a> <button id="close">Close</button></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),vid=$('vid'),stage=$('stage');
+function title(){const t=$('title');t.innerHTML='';let i=0;
+  for(const w of ['MERRY','CHRISTMAS']){const d=document.createElement('div');d.setAttribute('aria-hidden','true');
+    for(const ch of w){const s=document.createElement('span');s.textContent=ch;s.style.animationDelay=`${i*.09}s,${1+i*.12}s`;i++;d.appendChild(s)}t.appendChild(d)}}
+document.fonts.load('800 40px Orb').finally(title);
+
+const c=$('fx'),g=c.getContext('2d');let W,H,P=[],snow=[];
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0)}
+size();addEventListener('resize',size);
+for(let i=0;i<110;i++)snow.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.2,v:.02+Math.random()*.06,p:Math.random()*7});
+const COL=['#ffd35c','#ff4d6d','#7fe9ff','#8dff9a','#d79bff','#ffffff'];
+function burst(x,y,n=70){const col=COL[Math.random()*COL.length|0];
+  for(let i=0;i<n;i++){const a=Math.random()*6.283,s=40+Math.random()*170;P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1+Math.random()*.7,c:Math.random()<.2?'#fff':col})}}
+function star(x,y,r){g.beginPath();g.moveTo(x,y-r);g.quadraticCurveTo(x,y,x+r,y);g.quadraticCurveTo(x,y,x,y+r);g.quadraticCurveTo(x,y,x-r,y);g.quadraticCurveTo(x,y,x,y-r);g.fill()}
+let last=0,next=.8,party=false;
+function frame(now){
+  const t=now/1000,dt=Math.min(.05,t-last);last=t;g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';
+  g.fillStyle='#dff6ff';for(const f of snow){f.y=(f.y+f.v*dt)%1;g.globalAlpha=.7;g.beginPath();g.arc(f.x*W+Math.sin(t+f.p)*14,f.y*H,f.r,0,7);g.fill()}
+  for(let i=0;i<22;i++){const k=Math.max(0,Math.sin(t*2+i*1.7));g.globalAlpha=k;g.fillStyle=COL[i%6];star((i*.618%1)*W,(i*.377%1)*H,3+9*k)}
+  if((next-=dt)<0){burst(W*(.1+.8*Math.random()),H*(.1+.4*Math.random()),party?90:45);next=party?.35+Math.random()*.4:1.6+Math.random()}
+  P=P.filter(p=>(p.l-=dt)>0);
+  for(const p of P){p.vx*=.97;p.vy=p.vy*.97+60*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;g.globalAlpha=Math.min(1,p.l);g.strokeStyle=p.c;g.lineWidth=2;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x-p.vx*.06,p.y-p.vy*.06);g.stroke()}
+  g.globalAlpha=1;requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+addEventListener('pointerdown',e=>{if(!e.target.closest('button,a,#share'))burst(e.clientX,e.clientY,50)});
+
+async function play(){
+  stage.classList.add('on');$('wish').classList.remove('show');
+  vid.currentTime=0;
+  try{await vid.play()}catch(e){$('open').classList.remove('hide');return}
+  $('still').style.display='none';vid.style.display='block';
+  party=true;next=0;title();
+  $('open').classList.add('hide');$('ar').classList.remove('hide')}
+$('open').onclick=play;
+vid.onended=()=>{party=false;$('wish').classList.add('show');$('open').innerHTML='&#8635; Replay';$('open').classList.remove('hide')};
+$('qrbtn').onclick=()=>{vid.pause();$('share').classList.remove('hide')};
+$('close').onclick=()=>{$('share').classList.add('hide');if(vid.style.display==='block'&&!vid.ended)vid.play()};
+
+// "My room": camera behind the hologram; drag to move, pinch to resize
+let x=0,y=0,s=1,prev=null;const pts=new Map();
+const place=()=>stage.style.transform=`translate(calc(-50% + ${x}px),${y}px) scale(${s})`;
+$('ar').onclick=async()=>{
+  const cam=$('cam');
+  if(cam.srcObject){cam.srcObject.getTracks().forEach(t=>t.stop());cam.srcObject=null;cam.style.display='none';
+    x=y=0;s=1;place();$('ring').style.display=$('beam').style.display='';$('ar').textContent='My room';return}
+  try{cam.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    cam.style.display='block';$('ring').style.display=$('beam').style.display='none';$('ar').textContent='Exit room';play()}
+  catch(e){$('ar').textContent='No camera'}};
+const state=()=>{const p=[...pts.values()];if(!p.length)return null;const a=p[0],b=p[1]||a;return{cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,d:p[1]?Math.hypot(a.x-b.x,a.y-b.y):0}};
+stage.onpointerdown=e=>{if(!$('cam').srcObject)return;stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});prev=state()};
+stage.onpointermove=e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const n=state();
+  x+=n.cx-prev.cx;y+=n.cy-prev.cy;if(n.d&&prev.d)s=Math.min(2.5,Math.max(.3,s*n.d/prev.d));prev=n;place()};
+stage.onpointerup=stage.onpointercancel=e=>{pts.delete(e.pointerId);prev=state()};
+</script>
+</body></html>
