@@ -82,6 +82,8 @@ body.lit #ring{opacity:1}
 #stage{top:var(--st);height:var(--sh);bottom:auto;-webkit-mask-image:none;mask-image:none}
 #sweep{bottom:var(--y0)}
 body.shown #sweep{bottom:var(--y1)}
+body.ar #portrait{display:none}
+body.ar.shown #beam i,body.ar.shown #beam b{opacity:.75}
 </style></head><body>
 <div id="bg"></div>
 <video id="cam" playsinline autoplay muted></video>
@@ -155,13 +157,18 @@ vid.onended=shut;
 
 // "My room": camera behind the hologram; drag to move, pinch to resize
 let x=0,y=0,s=1,prev=null;const pts=new Map();
-const place=()=>stage.style.transform=`translate(calc(-50% + ${x}px),${y}px) scale(${s})`;
+function place(){
+  const r=$('ring'),lensY=r.offsetTop+r.offsetHeight;
+  for(const el of [stage,$('beam'),r,$('sweep')]){
+    const [ox,oy]=getComputedStyle(el).transformOrigin.split(' ').map(parseFloat);
+    el.style.translate=`${x+(1-s)*(innerWidth/2-el.offsetLeft-ox)}px ${y+(1-s)*(lensY-el.offsetTop-oy)}px`;
+    el.style.scale=s}}
 $('ar').onclick=async()=>{
   const cam=$('cam');
   if(cam.srcObject){cam.srcObject.getTracks().forEach(t=>t.stop());cam.srcObject=null;cam.style.display='none';
-    x=y=0;s=1;place();$('ring').style.display=$('beam').style.display='';$('ar').textContent='My room';return}
+    x=y=0;s=1;place();document.body.classList.remove('ar');$('ar').textContent='My room';return}
   try{cam.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
-    cam.style.display='block';$('ring').style.display=$('beam').style.display='none';$('ar').textContent='Exit room';play()}
+    cam.style.display='block';document.body.classList.add('ar');$('ar').textContent='Exit room';play()}
   catch(e){$('ar').textContent='No camera'}};
 const state=()=>{const p=[...pts.values()];if(!p.length)return null;const a=p[0],b=p[1]||a;return{cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,d:p[1]?Math.hypot(a.x-b.x,a.y-b.y):0}};
 stage.onpointerdown=e=>{if(!$('cam').srcObject)return;stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});prev=state()};
