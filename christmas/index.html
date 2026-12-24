@@ -41,10 +41,6 @@ button,a.btn{font:800 13px Orb,sans-serif;letter-spacing:1px;text-transform:uppe
 #open{background:linear-gradient(100deg,#ffd35c,#ff4d6d,#ffd35c);background-size:200% 100%;border:0;color:#2a0308;animation:shine 2s linear infinite;box-shadow:0 0 28px #ff8a3daa}
 @keyframes shine{to{background-position:-200% 0}}
 .hide{display:none!important}
-#share{position:fixed;inset:0;z-index:10;background:#02010aee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
-#share img{max-width:100%;max-height:80vh;border-radius:16px;box-shadow:0 0 40px #ffb52e88}
-#side{display:none}
-@media (min-width:900px){#side{display:block;position:fixed;right:4vw;top:50%;transform:translateY(-50%);width:200px;text-align:center;z-index:5;font:800 12px/1.6 Orb,sans-serif}#side img{width:200px;border-radius:14px;box-shadow:0 0 30px #ffb52e88;margin-bottom:10px}}
 </style></head><body>
 <div id="bg"></div>
 <video id="cam" playsinline autoplay muted></video>
@@ -58,15 +54,9 @@ button,a.btn{font:800 13px Orb,sans-serif;letter-spacing:1px;text-transform:uppe
 <canvas id="fx" aria-hidden="true"></canvas>
 <h1 id="title" aria-label="Merry Christmas"></h1>
 <div id="wish">Wishing you joy, love and a bright New Year!<br>From Richard</div>
-<div id="side"><img src="qr.png" alt="QR code for this greeting">Scan to open on your phone</div>
 <div id="bar">
   <button id="open">&#127873; Open my greeting</button>
   <button id="ar" class="hide">My room</button>
-  <button id="qrbtn">QR code</button>
-</div>
-<div id="share" class="hide">
-  <img src="card.png" alt="Greeting card with QR code">
-  <div><a class="btn" href="card.png" download="Richard-Christmas-Card.png">Save card</a> <button id="close">Close</button></div>
 </div>
 <script>
 const $=id=>document.getElementById(id),vid=$('vid'),stage=$('stage');
@@ -93,7 +83,7 @@ function frame(now){
   for(const p of P){p.vx*=.97;p.vy=p.vy*.97+60*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;g.globalAlpha=Math.min(1,p.l);g.strokeStyle=p.c;g.lineWidth=2;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x-p.vx*.06,p.y-p.vy*.06);g.stroke()}
   g.globalAlpha=1;requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
-addEventListener('pointerdown',e=>{if(!e.target.closest('button,a,#share'))burst(e.clientX,e.clientY,50)});
+addEventListener('pointerdown',e=>{if(!e.target.closest('button,a'))burst(e.clientX,e.clientY,50)});
 
 async function play(){
   stage.classList.add('on');$('wish').classList.remove('show');
@@ -104,8 +94,6 @@ async function play(){
   $('open').classList.add('hide');$('ar').classList.remove('hide')}
 $('open').onclick=play;
 vid.onended=()=>{party=false;$('wish').classList.add('show');$('open').innerHTML='&#8635; Replay';$('open').classList.remove('hide')};
-$('qrbtn').onclick=()=>{vid.pause();$('share').classList.remove('hide')};
-$('close').onclick=()=>{$('share').classList.add('hide');if(vid.style.display==='block'&&!vid.ended)vid.play()};
 
 // "My room": camera behind the hologram; drag to move, pinch to resize
 let x=0,y=0,s=1,prev=null;const pts=new Map();
